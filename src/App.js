@@ -32,6 +32,15 @@ import 'bulma/css/bulma.min.css';
 import "./App.css"
 
 const styles = {
+    main: {
+      position:'relative',
+      width:'100vw',
+      marginTop:56,
+      marginLeft:'auto',
+      marginRight:'auto',
+      textAlign:'left',
+    },
+
     button: color => ({
         color,
         borderColor:color,
@@ -60,6 +69,7 @@ export default function App() {
            <SharedStateProvider>
            <FirebaseAuth>
            <AppBar />
+            <main style={styles.main}>
             <Routes>
                 {process.env.REACT_APP_ENVIRONMENT==='pl'?
                     <>
@@ -112,6 +122,7 @@ export default function App() {
                     }
                 />
                 </Routes>
+                </main>
            </FirebaseAuth>
            </SharedStateProvider>
         </BrowserRouter>

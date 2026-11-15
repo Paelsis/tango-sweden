@@ -5,7 +5,8 @@ import {useLocation} from 'react-router-dom'
 import moment from 'moment-with-locales-es6'
 import { useNavigate } from "react-router-dom";
 import {serverPost} from '../services/serverPost'
-import { MAX_LENGTH_DESC, CALENDAR, CALENDAR_TYPE } from '../services/const';
+import { MAX_LENGTH_DESC, CALENDAR, CALENDAR_TYPE} from '../services/const';
+import { REGIONS_BY_COUNTRY } from '../services/regionsByCountry';
 import {QUILL_EDITOR} from '../services/const'
 
 const styles={
@@ -268,7 +269,31 @@ export const FORM_FIELDS = {
             name:'location',
             label:'Location',
             type:'text',
-            tooltip: 'Location of the event'
+            tooltip: 'Name of venue and street address'
+        },
+        {
+            type:'select',
+            label:'Country (default value):',
+            name:'country',
+            selectValues:Object.keys(REGIONS_BY_COUNTRY),
+            required:true,
+            tooltip:'Events from same country will have button in the color of the country',
+        },
+        {
+            type:'select',
+            label:'Region (default value):',
+            name:'region',
+            selectValues:REGIONS_BY_COUNTRY.Sweden,
+            selectValuesFunc:value=>REGIONS_BY_COUNTRY[value.country]??REGIONS_BY_COUNTRY.Sweden,
+            required:true,
+            tooltip:'Events with same region is show in same calendar for that region',
+        },
+        {
+            name:'city',
+            label:'City',
+            type:'text',
+            tooltip: 'City of the event (overrides default the city defined in User Settings)',
+            required:true
         },
         {
             type:'datetime-local',
@@ -382,7 +407,7 @@ export default () => {
         if (reply.status==='OK') {
             setTimeout(() => {
                const addEmail = (calendarType !== CALENDAR_TYPE.REGULAR) 
-               navigate('/calendar/' + sharedState.region + '/' + calendarType + (addEmail?'/' + email:''))   
+               navigate('/calendar/' + event.region + '/' + calendarType + (addEmail?'/' + email:''))   
             }, 500);
         } else if (reply.status ==='WARNING') {
             setTimeout(() => alert('WARNING:' + reply.message), 5000);

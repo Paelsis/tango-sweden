@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import Button from '@mui/material/Button';
 import {serverFetchData} from '../services/serverFetch'
 import {COLORS} from '../services/const'
+import { CroppedImage } from '../components/CroppedImage';
 
   
 
@@ -90,15 +91,21 @@ const styles = {
         backgroundColor:COLORS.BLACK,
         fontWeight:'bold', 
         style:'absolute',
-        top:0,
+        paddingTop:'5%',
         width:'100%',
         height:'100vh',
     },
-    img:{
+    imgMobile:{
         display:'block',
         marginLeft:'auto', marginRight:'auto',
-        maxWidth:'100%',
-        maxHeight:'calc(80vh - 70px)',
+        maxWidth:'90%',
+        maxHeight:'calc(50vh - 56px)',
+    },
+    imgDesktop:{
+        display:'block',
+        marginLeft:'auto', marginRight:'auto',
+        width:'20%',
+        overflow:'hidden',
     },
     buttonContainerRegion:{
         backgroundColor:COLORS.BLACK,
@@ -236,7 +243,8 @@ const Home = () => {
 
     return(
         <div style={styles.container}>
-            <img style={styles.img} src={Image} onClick={()=>handleClickRegion('skåne')}/>
+            <CroppedImage className="is-hidden-mobile" src={Image} alt={'No image'} onClick={()=>handleClickRegion('skåne')}/>
+            <CroppedImage className="is-hidden-desktop" src={Image} width='80%' alt={'No image'} onClick={()=>handleClickRegion('skåne')}/>
             <div style={styles.buttonContainerRegion}>
                 <p/>
                 {regions.map((region, idx)=>

@@ -103,7 +103,7 @@ export default () => {
         </Menu>
 
         <Box sx={{ flexGrow: 2}}>
-          <AppBar position="static" sx={{color:COLORS.YELLOW,  backgroundColor:'#222222'}}>
+          <AppBar position="fixed" sx={{color:COLORS.YELLOW,  backgroundColor:'#222222'}}>
             <Toolbar>
               <Tooltip title={<h1 style={{color:COLORS.YELLOW, fontSize:14}}>Go to Home {productLevel}</h1>}>
               <IconButton

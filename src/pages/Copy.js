@@ -37,6 +37,7 @@ export default () => {
 
     return (
         <div style={styles.container}>
+            {/* <small>{JSON.stringify(event)}</small> */}
             <div className='classes m-2 is-centered'>
                 <div className='column is-three-quarters'>
                     <AddEvent {...props} />

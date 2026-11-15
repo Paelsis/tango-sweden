@@ -73,6 +73,7 @@ const FORM_FIELDS = {
             name:'city',
             label:'City (overrides default City)',
             type:'text',
+            required:true,
             tooltip: 'City of the event (overrides default the city defined in User Settings)'
         },
         {
@@ -575,13 +576,9 @@ export default props => {
         setList([])
         if (signinEmail) {
             moment.locale('sv', {week:{dow : 1}})
-            setValue({...props, ...sharedState, ...value, calendarType:undefined, description:'', id:undefined, region:undefined})
+            setValue({...props})
         }    
     }, [calendarType, signinEmail])
-
-    useEffect (()=>{
-        setValue({...value, country:sharedState.country, region:sharedState.region, city:sharedState.city})
-    }, [sharedState.country, sharedState.region, sharedState.city])
 
     const deleteRow = index => setList(list.filter((it, idx)=>idx !== index))  
     const handleReply = reply => {

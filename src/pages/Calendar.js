@@ -246,7 +246,7 @@ export default () => {
             </div>   
           </OnAtMostPhablet>
           <OnAtLeastTablet>
-              <div className='column m-0 p-0' style={{height:'90vh'}}>
+              <div className='column m-4 mr-6 p-0' style={{height:'90vh'}}>
                 <Calendar 
                   date={moment(calendarDate)}
                   localizer={localizer}

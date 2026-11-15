@@ -77,42 +77,9 @@ export default props => {
     e.preventDefault(); 
     // alert('Update:' + JSON.stringify(ev))
     const ev = event
-    // alert(JSON.stringify(event))
     
-    navigate('/update', {
+    const obj = {
       state: { 
-        id:ev.id,
-        private:ev.private,
-        eventId:ev.eventId, 
-        title:ev.title, 
-        company:ev.company, 
-        description:ev.description, 
-        location:ev.location, 
-        startDate:ev.startDate, 
-        startDateTime:ev.start, 
-        endDateTime:ev.end,
-        startTime:ev.start.substring(11,16),
-        endTime:ev.end.substring(11,16),
-        authLevel:ev.authLevel,
-        facebookEventLink:ev.facebookEventLink,
-        facebookEventId:ev.facebookEventId,
-        color:ev.color,
-        useRegistrationButton:ev.useRegistrationButton==1?1:0,
-        maxLimit:ev.maxLimit,
-        email:ev.email,
-        calendarType,
-      }
-    })
-  }
-
-
-
-  const handleCopy = e => {
-      e.preventDefault(); 
-
-      const ev = event
-      navigate('/copy', {
-        state: {
           id:ev.id,
           email:ev.email,
           private:ev.private,
@@ -124,6 +91,46 @@ export default props => {
           startDate:ev.startDate, 
           startDateTime:ev.start, 
           endDateTime:ev.end,
+          region:ev.region,
+          country:ev.country,
+          city:ev.city,
+          startTime:ev.start.substring(11,16),
+          endTime:ev.end.substring(11,16),
+          authLevel:ev.authLevel,
+          facebookEventLink:ev.facebookEventLink,
+          facebookEventId:ev.facebookEventId,
+          hideLocationAndTime:ev.hideLocationAndTime==1?1:0, 
+          useRegistrationButton:ev.useRegistrationButton==1?1:0,
+          color:ev.color,
+          maxLimit:ev.maxLimit,
+          calendarType,
+      }
+    }
+
+    navigate('/update', obj)
+  }
+
+
+
+  const handleCopy = e => {
+      e.preventDefault(); 
+      const ev = event
+      const obj = {
+        state: {
+          id:ev.id,
+          email:ev.email,
+          private:ev.private,
+          eventId:ev.eventId, 
+          title:ev.title, 
+          company:ev.company, 
+          description:ev.description, 
+          location:ev.location, 
+          region:ev.region,
+          country:ev.country,
+          city:ev.city,
+          // startDate:ev.startDate, 
+          // startDateTime:ev.start, 
+          // endDateTime:ev.end,
           startTime:ev.start.substring(11,16),
           endTime:ev.end.substring(11,16),
           authLevel:ev.authLevel,
@@ -135,7 +142,9 @@ export default props => {
           maxLimit:ev.maxLimit,
           calendarType,
         }
-      })
+      }
+      //alert(JSON.stringify(obj))
+      navigate('/copy', obj)
   }
 
   const handleDeleteReply = reply => {

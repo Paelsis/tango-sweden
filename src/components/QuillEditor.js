@@ -26,7 +26,7 @@ Quill.register(Font, true, {
 }, true);
 */
 
-export default({html, setHtml, clearIndex}) => {
+export default({html, setHtml}) => {
     const editorRef = useRef(null);
     const quillRef = useRef(null);
 
