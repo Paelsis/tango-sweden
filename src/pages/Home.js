@@ -85,7 +85,6 @@ const buttons ={
     },
 }
 
-
 const styles = {
     container:{
         backgroundColor:COLORS.BLACK,
@@ -231,13 +230,15 @@ const Home = () => {
     }
 
     const handleClickCity = city => {
+        navigate('/calendar/' + city)
         switch (city.toLowerCase()) { 
-        case 'göteborg': 
+        case 'göteborgs_tangokalender': 
             navigate('/got')
             break;
         default:
             navigate('/calendar/' + city)
             break;
+
         }
     }
 
@@ -264,7 +265,7 @@ const Home = () => {
                 <h4>Städer</h4>
                 {cities.map((city, index)=>
                     <Button key = {index} variant="outlined" type="button" style={regionStyle(cityToRegion(city), FONT_SIZE.SMALL)}  onClick={()=>handleClickCity(city)}>
-                        {city}                    
+                        {city.toLowerCase()==='göteborgs_tangokalender'?'Göteborgs tangokalender':city}
                     </Button>    
                 )}    
             </div>    

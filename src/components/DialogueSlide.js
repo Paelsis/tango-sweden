@@ -2,29 +2,54 @@ import * as React from 'react';
 import {useContext, useState, useEffect} from 'react';
 import {AuthContext} from "../login/FirebaseAuth"
 import {serverFetchData} from '../services/serverFetch'
-import {IconButton} from '@mui/material';
-import Button from '@mui/material/Button';
-import EditIcon from '@mui/icons-material/Edit';
-import ContentCopyIcon from '@mui/icons-material/ContentCopy';
-import DeleteIcon from '@mui/icons-material/Delete';
-import PeopleAltIcon from '@mui/icons-material/PeopleAlt';
-import DeleteSweepIcon from '@mui/icons-material/DeleteSweep';
-import PersonAddAlt1RoundedIcon from '@mui/icons-material/PersonAddAlt1Rounded';
-import PersonAddDisabledRoundedIcon from '@mui/icons-material/PersonAddDisabled';
 import {CALENDAR_TYPE} from '../services/const'
-import CloseIcon from '@mui/icons-material/Close';
-import Dialog from '@mui/material/Dialog';
-import DialogActions from '@mui/material/DialogActions';
-import DialogContent from '@mui/material/DialogContent';
-import DialogContentText from '@mui/material/DialogContentText';
-import DialogTitle from '@mui/material/DialogTitle';
-import Tooltip from '@mui/material/Tooltip';
 import {serverPost} from '../services/serverPost'
 import { useNavigate } from "react-router-dom";
 import {ADMINISTRATORS, MAX_LIMIT_UNSET, CALENDAR} from '../services/const'
 import { useSharedState } from '../store';
 import ViewRegistrationSimple from './ViewRegistrationSimple'
 import moment from 'moment'
+
+
+import {
+  Avatar,
+  Box,
+  Button,
+  Chip,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogContentText,
+  DialogTitle,
+  Divider,
+  IconButton,
+  Paper,
+  Stack,
+  Tooltip,
+  Typography,
+  Slide,
+} from '@mui/material';
+
+
+import dayjs from 'dayjs';
+import 'dayjs/locale/sv';
+import PersonAddAlt1RoundedIcon from '@mui/icons-material/PersonAddAlt1Rounded';
+import PersonAddDisabledRoundedIcon from '@mui/icons-material/PersonAddDisabled';
+
+import {
+  AccessTimeRounded as TimeIcon,
+  CalendarTodayRounded as CalendarIcon,
+  CloseRounded as CloseIcon,
+  ContentCopyRounded as ContentCopyIcon,
+  DeleteRounded as DeleteIcon,
+  DeleteSweepRounded as DeleteSweepIcon,
+  EditRounded as EditIcon,
+  PeopleAltRounded as PeopleAltIcon,
+  PersonAddAlt1Rounded as PersonAddIcon,
+  PersonAddDisabledRounded as PersonRemoveIcon,
+} from '@mui/icons-material';
+
+dayjs.locale('sv')
 
 const styles = {
   textarea:{
@@ -72,6 +97,11 @@ export default props => {
   const ava = event.ava
   const {user} = useContext(AuthContext)
   const signinEmail = user?.email?user.email:undefined
+  const isFull =
+    event?.maxLimit &&
+    event.maxLimit !== MAX_LIMIT_UNSET &&
+    (event?.registeredCount ?? 0) >= event.maxLimit;
+  const [showRegistrations, setShowRegistrations] = useState(false);
 
   const handleUpdate = e => {
     e.preventDefault(); 
@@ -199,25 +229,170 @@ export default props => {
   const linkToFacebook=event.facebookEventLink?event.facebookEventLink:event.facebookEventId?"https://www.facebook.com/events/" + event.facebookEventId:undefined
   return (
     <div style={{maxWidth:'100%'}}>
-        <Dialog
-          open={open}
-          onClose={()=>setOpen(false)}
-          aria-labelledby="alert-dialog-title"
-          aria-describedby="alert-dialog-description"
+      <Dialog
+        open={open}
+        onClose={()=>setOpen(false)}
+        aria-labelledby="alert-dialog-title"
+        aria-describedby="alert-dialog-description"
+        maxWidth="sm"
+        PaperProps={{
+          sx: {
+            borderRadius: 3,
+            boxShadow: '0 20px 40px rgba(0,0,0,0.12)',
+            overflow: 'hidden',
+          },
+        }}
+      >
+      {event.title?
+        <DialogTitle
+          sx={{
+            px: 3,
+            pt: 3,
+            pb: 1.5,
+            display: 'flex',
+            alignItems: 'flex-start',
+            justifyContent: 'space-between',
+            gap: 2,
+          }}
         >
-          {event.location?
-          <DialogTitle id="alert-dialog-title">
-            {event.location + ' ' + event.dateRangeTime}
-          </DialogTitle>
-          :null}
+          <Box>
+            <Typography variant="h5" fontWeight={700} lineHeight={1.3}>
+              {event.title}
+            </Typography>
+          </Box>
+
+          <IconButton
+            onClick={handleClose}
+            size="small"
+            sx={{
+              bgcolor: 'action.hover',
+              '&:hover': { bgcolor: 'action.selected' },
+            }}
+          >
+            <CloseIcon fontSize="small" />
+          </IconButton>
+        </DialogTitle>
+      :null}
           <DialogContent>
-            <DialogContentText id="alert-dialog-description">
-              {linkToFacebook?<a href={linkToFacebook}>Link to Facebook</a>:null}
-              <p/>
-              <div style={styles.rte} className='content' dangerouslySetInnerHTML={{__html: event.description}} onClick={handleClose} />
-              {authorized===true?<ViewRegistrationSimple eventIdExtended={eventIdExtended} tblRegistration={tblRegistration} />:null}
-              {authorized===true?<div style={styles.rte} className='content' dangerouslySetInnerHTML={{__html: event.message}} onClick={handleClose} />:null}
-            </DialogContentText>
+        <Stack spacing={2.5}>
+          {/* Date & Time Card */}
+          <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
+            <Stack
+              direction="row"
+              spacing={1.5}
+              alignItems="center"
+              sx={{
+                flex: 1,
+                p: 1.5,
+                borderRadius: 2,
+                bgcolor: 'grey.50',
+              }}
+            >
+              <Avatar
+                sx={{
+                  bgcolor: 'primary.main',
+                  width: 36,
+                  height: 36,
+                }}
+              >
+                <CalendarIcon fontSize="small" />
+              </Avatar>
+              <Box>
+                <Typography variant="caption" color="text.secondary">
+                  Datum
+                </Typography>
+                <Typography variant="body2" fontWeight={600}>
+                  {dayjs(event.start).format('ddd, MMM D, YYYY')}
+                </Typography>
+
+              </Box>
+            </Stack>
+
+            <Stack
+              direction="row"
+              spacing={1.5}
+              alignItems="center"
+              sx={{
+                flex: 1,
+                p: 1.5,
+                borderRadius: 2,
+                bgcolor: 'grey.50',
+              }}
+            >
+              <Avatar
+                sx={{
+                  bgcolor: 'secondary.main',
+                  width: 36,
+                  height: 36,
+                }}
+              >
+                <TimeIcon fontSize="small" />
+              </Avatar>
+              <Box>
+                <Typography variant="caption" color="text.secondary">
+                  Tid
+                </Typography>
+                <Typography variant="body2" fontWeight={600}>
+                  {dayjs(event.start).format('HH:mm')} –{' '}
+                  {dayjs(event.end).format('HH:mm')}
+                </Typography>
+              </Box>
+            </Stack>
+          </Stack>
+          {event.location?
+            <Stack
+              direction="row"
+              spacing={1.5}
+              alignItems="center"
+              sx={{
+                flex: 1,
+                p: 1.5,
+                borderRadius: 2,
+                bgcolor: 'grey.50',
+              }}
+            >
+              <Box>
+                <Typography variant="caption" color="text.secondary">
+                  Plats
+                </Typography>
+                <Typography variant="body2" fontWeight={600}>
+                    📍 {event.location}
+                </Typography>
+              </Box>
+            </Stack>
+          :null}
+          {/* Description */}
+          {event.description && (
+            <Box>
+              <Typography
+                variant="subtitle2"
+                color="text.secondary"
+                gutterBottom
+              >
+                Om denna händelse
+              </Typography>
+              <Typography
+                variant="body1"
+                color="text.primary"
+                sx={{
+                  whiteSpace: 'pre-wrap',
+                  wordBreak: 'break-word',
+                  lineHeight: 1.6,
+                }}
+              >
+                <div dangerouslySetInnerHTML={{__html:event.description}} />
+              </Typography>
+            </Box>
+          )}
+
+          {/* Expandable Registration List */}
+          {showRegistrations && (
+            <Box sx={{ pt: 1 }}>
+              <Divider sx={{ mb: 2 }} />
+              <ViewRegistrationSimple event={event} />
+            </Box>
+          )}
+        </Stack>
           </DialogContent>
           <DialogActions>
           {authorized===true? 
@@ -289,17 +464,6 @@ export default props => {
                 </Tooltip>
             </>
             :null}
-          <IconButton
-            size="small"
-            edge="start"
-            color="inherit"
-            sx={{ mr: 0 }}
-            onClick={handleClose}
-          >
-            <Tooltip title='Close this window'>
-            <CloseIcon />
-            </Tooltip>
-          </IconButton>
         </DialogActions>
       </Dialog>
     </div>

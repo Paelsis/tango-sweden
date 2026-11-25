@@ -30,19 +30,9 @@ const getCardSizing = (ev) => {
     durationHours < 4
       ? Math.max(durationHours * 20, 68)
       : 4 * 20 + Math.min((durationHours - 4) * 3, 90);
+ 
 
-  let fontSize =
-    durationHours < 2.5
-      ? 15
-      : durationHours < 3.0
-      ? 16
-      : durationHours < 4.0
-      ? 17
-      : durationHours < 11
-      ? 18
-      : durationHours < 48
-      ? 20
-      : 22;
+  let fontSize = durationHours > 48?24:17;
 
   if (length > 60) {
     fontSize -= 3;
@@ -151,7 +141,8 @@ const CalendarSmall = (props) => {
         onClick={() => handleSelectEvent(event)}
         sx={{
           ...trStyle,
-          backgroundColor,
+
+          //backgroundColor,
           color,
           minHeight: `${minHeight}px`,
           height: 'auto',
@@ -298,8 +289,8 @@ const CalendarSmall = (props) => {
           {/* Eventets fullständiga titel */}
           <Typography
             sx={{
-              fontSize: `${fontSize}px`,
-              fontWeight: 700,
+              fontSize,
+              fontWeight: event.durationHours > 48?900:700,
               lineHeight: 1.28,
               whiteSpace: 'normal',
               wordBreak: 'break-word',
@@ -356,7 +347,7 @@ const CalendarSmall = (props) => {
         width: '100%', 
         boxSizing: 'border-box', 
         p: 0.5, 
-        background:'#990207',
+        background:'#880207',
       }}
     >
       {events.map((ev) => renderEvent(ev))}

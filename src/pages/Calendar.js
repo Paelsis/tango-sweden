@@ -5,12 +5,8 @@ import { useParams, useNavigate } from 'react-router-dom';
 import AddIcon from '@mui/icons-material/Add';
 import {
   Calendar,
-  DateLocalizer,
   momentLocalizer,
-  globalizeLocalizer,
-  move,
   Views,
-  components,
 } from 'react-big-calendar'
 
 import moment from 'moment-with-locales-es6'
@@ -70,32 +66,6 @@ var defaultMessages = {
     return "+" + total + " more";
   }
 };
-
-const changeToDbEntry = ev => {
-  let ret = 
-  {
-      eventId:ev.eventId,
-      title:ev.title, 
-      description:ev.description,
-      startDateTime:ev.start,
-      endDateTime:ev.end,
-      location:ev.location,
-   }
-   return(ret)
-  }
-
-
-const ListData = ({list}) => {
-  const [toggle, setToggle] = useState(false)
-  //const handleClick = ev => alert(JSON.stringify(ev))
-  const filterList = list.map(it =>changeToDbEntry(it))
-  return(
-     <> 
-      <button onClick={()=>setToggle(!toggle)}>Show data</button>
-      {toggle?<ShowTable list={filterList} />:null} 
-    </>
-  )
-}
 
 const _AddColumn = ({toggleHistory, handleAdd}) => 
     <div style={{marginTop:20}}>
@@ -232,7 +202,7 @@ export default () => {
   const handleNavigate =  date=> setSharedState({...sharedState, calendarDate:date})
   
   return (
-    <div className="columns" style={{background:COLORS.LIGHT_YELLOW, marginTop:0, paddingTop:0, paddingBottom:200}}>
+    <div className="columns" style={{background:COLORS.LIGHT_YELLOW, minHeight:'100vh', marginTop:0, paddingTop:0, paddingBottom:200}}>
         {events.length>0?
         <>
           <OnAtMostPhablet>
@@ -301,8 +271,3 @@ export default () => {
     </div>
   );
 }
-
-              /*  
-              <Button variant='outlined' onClick={()=>setAgenda(agenda?false:true)}>{agenda?'Normal':'Agenda'}</Button>
-              */
-

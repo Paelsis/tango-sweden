@@ -39,7 +39,6 @@ export default () => {
   const handleClose = e => {
     setAnchorEl(null);
   };
-
   
   useEffect(()=>{
     if (signinEmail?true:false) {
@@ -189,8 +188,3 @@ export default () => {
       </div>
   );
 }
-
-/* {email?ADMINISTRATORS.includes(email)?<small>{JSON.stringify(sharedState)}</small>:null:null} */
-/*
-
-*/
