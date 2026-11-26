@@ -25,27 +25,26 @@ const STYLES = {
       fontWeight:700,
       color:'white', // #f2e2e9', 
       background: 'linear-gradient(to bottom right, #211811, #AA1111)',
-      //background: 'linear-gradient(to bottom right, #21185B, #FF2222)',
   },
   MALMÖ:{
       fontWeight:700,
       color:'white', // #f2e2e9', 
-      background: 'linear-gradient(to bottom right, #211811, #770808)',
+      background: 'linear-gradient(to bottom right, #411811, #770808)',
   },
   LUND:{
     fontWeight:700,
     color:'lightYellow', 
-    background: 'linear-gradient(to bottom right, #661811, #881811)',
+    background: 'linear-gradient(to bottom right,  #411811, #770808)',
   },
   HELSINGBORG:{
     fontWeight:700,
     color:'lightYellow', 
-    background: 'linear-gradient(to bottom right, #550808, #770808)',
+    background: 'linear-gradient(to bottom right, #411811, #770808)',
   },
   YSTAD:{
     fontWeight:700,
     color:'lightYellow', 
-    background: 'linear-gradient(to bottom right, #440606 , #660606)',
+    background: 'linear-gradient(to bottom right, #06241d , #0f8d5f)',
   },
   DEFAULT:{
     fontWeight:700,

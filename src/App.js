@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { SharedStateProvider} from './store';
 import Calendar from "./pages/Calendar";
 import AllCalendars from "./pages/AllCalendars";
+import HomeOld from "./pages/HomeOld";
 import Home from "./pages/Home";
 import MyProfile from "./pages/MyProfile";
 import Usage from "./pages/Usage";
@@ -35,7 +36,7 @@ const styles = {
     main: {
       position:'relative',
       width:'100vw',
-      marginTop:56,
+      paddingTop:56,
       marginLeft:'auto',
       marginRight:'auto',
       textAlign:'left',

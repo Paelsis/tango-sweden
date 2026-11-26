@@ -1,5 +1,6 @@
 .App {
   color:black;
+  background: radial-gradient(circle at top center, #1c1926 0%, var(--bg-primary) 70%);
   text-align:center;
 }
 

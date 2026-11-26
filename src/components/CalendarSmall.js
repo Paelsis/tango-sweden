@@ -142,7 +142,6 @@ const CalendarSmall = (props) => {
         sx={{
           ...trStyle,
 
-          //backgroundColor,
           color,
           minHeight: `${minHeight}px`,
           height: 'auto',

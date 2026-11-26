@@ -81,7 +81,7 @@ export default () => {
 //  {(signinEmail && authLevel >= 4 && isPrivateTeacher==1)?<MenuItem onClick={()=>navigate('/add/PRIVATE_LESSON')}>Add private lesson</MenuItem>:null}
 
   return (
-      <div>
+      <div style={{backgroundColor:'transparent'}}>
         <Menu
           id="basic-menu"
           anchorEl={anchorEl}
@@ -102,7 +102,7 @@ export default () => {
         </Menu>
 
         <Box sx={{ flexGrow: 2}}>
-          <AppBar position="fixed" sx={{color:COLORS.YELLOW,  backgroundColor:'#222222'}}>
+          <AppBar position="fixed" color='transparent' elevation={0} sx={{color:COLORS.YELLOW, backdropFilter: 'blur(10px)', backgroundColor: 'transparent'}}>
             <Toolbar>
               <Tooltip title={<h1 style={{color:COLORS.YELLOW, fontSize:14}}>Go to Home {productLevel}</h1>}>
               <IconButton

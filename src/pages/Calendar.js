@@ -202,11 +202,17 @@ export default () => {
   const handleNavigate =  date=> setSharedState({...sharedState, calendarDate:date})
   
   return (
-    <div className="columns" style={{background:COLORS.LIGHT_YELLOW, minHeight:'100vh', marginTop:0, paddingTop:0, paddingBottom:200}}>
+    <div className="columns" style={{
+       marginTop:0, 
+       paddingTop:0, 
+       paddingBottom:0,
+       background:'#FFFFDA',
+       }}
+    >
         {events.length>0?
         <>
           <OnAtMostPhablet>
-            <div className='column pt-0' >
+            <div className='column pt-0 min-h-100vh' style={{background:'#1c1926'}}>
                 <CalendarSmall 
                         calendarType={calendarType}
                         events={events?events:[]} 
@@ -216,7 +222,7 @@ export default () => {
             </div>   
           </OnAtMostPhablet>
           <OnAtLeastTablet>
-              <div className='column m-4 mr-6 p-0' style={{height:'90vh'}}>
+              <div className='column m-4 mr-6 p-0' style={{height:'90vh', background: 'radial-gradient(circle at top center, #FFFFDA 0%, var(--bg-primary) 70%)'}}>
                 <Calendar 
                   date={moment(calendarDate)}
                   localizer={localizer}
