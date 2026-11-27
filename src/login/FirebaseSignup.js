@@ -6,7 +6,7 @@ import { useSharedState } from '../store';
 import IconButton from '@mui/material/IconButton';
 import Button from '@mui/material/Button';
 
-const DEFAULT_COLOR = 'green'
+const DEFAULT_COLOR ='#ffffa7';
 
 const styles = {
   container:{
@@ -17,12 +17,21 @@ const styles = {
     color:DEFAULT_COLOR,
     fontSize:24,
     fontWeight:200,
-    height:'50vh'
-  },
+    height:'100vh',
+    minWidth:'100%',
+    width:'100vw',
+    background: 'radial-gradient(circle at top center, #1c1926 0%, var(--bg-primary) 70%)'
+  },  
   button: {
     color:DEFAULT_COLOR,
     border:'2px solid ' + DEFAULT_COLOR,
+    fontWeight:900,
     padding:5
+  },
+  buttonSmall: {
+    color:DEFAULT_COLOR,
+    border:'1px solid ' + DEFAULT_COLOR,
+    padding:1
   },
   input: {
     color:DEFAULT_COLOR,
@@ -77,7 +86,7 @@ const FirebaseSignUp = ({history}) =>  {
           </form>
 
           <small style={{position:'fixed', bottom:0, margin:'auto', fontSize:10, color:DEFAULT_COLOR}}>
-            NOTE: To get access to update the calendar withe events, you make a send a request to the mail address&nbsp;
+            NOTE: If you have problems signing up please send a mail to Per Gustav Eskilson with the mail address&nbsp;
             <a href="mailto:paelsis@hotmail.com?subject=Request for authorisation for calendar update">paelsis@hotmail.com</a>
           </small>
       </div>

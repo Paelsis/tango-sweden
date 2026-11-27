@@ -17,6 +17,16 @@
   background: white;
 }
 
+/* Main editor text and dark background for contrast */
+.ql-editor {
+  color: #1e1e1e;
+  background-color: #fff; /* Optional: ensures white text is visible */
+}
+
+/* Optional: Make placeholder text white/light gray as well */
+.ql-editor.ql-blank::before {
+  color: rgba(255, 255, 255, 0.6);
+}
 
 .ql-toolbar.ql-font.ql-picker-label.ql-picker-options.ql-active option {
   color: green;

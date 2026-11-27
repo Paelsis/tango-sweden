@@ -23,6 +23,7 @@ const styles={
         paddingTop:10,
         fontSize:18,
         maxWidth:1000,
+        minHeight:'calc(100vh-52px)',
         margin:'auto',
         textAlign:'left',
     },
@@ -549,7 +550,7 @@ const CandidateTable = ({list, setList, deleteRow}) =>
             </table>
             <br/>
             <Tooltip title='Empty the list'>
-                 <Button variant="outlined" className="button" style={styles.button} onClick={()=>setList([])}>Empty list</Button>
+                 <Button variant="outlined" className="button" onClick={()=>setList([])}>Empty list</Button>
              </Tooltip>
         </div>    
     </div>    
@@ -676,14 +677,13 @@ export default props => {
         {
             type:'submit',
             label:'ADD TO EVENT LIST',
-            style:styles.button,
             tooltip:<h4 className='title is-5 has-text-white'>Add the event to the event list. When list is complete click on SAVE TO CALENDAR.</h4>,
             validate:true,
         },    
         {
             type:'button',
             label:"PUBLISH TO CALENDAR",
-            style:(list.length > 0)?styles.button:styles.buttonDisabled,
+            style:(list.length > 0)?undefined:styles.buttonDisabled,
             disabled:list.length>0?undefined:true,
             tooltip:<h1 className='title is-5 has-text-white'>Publish all the events in the calendar</h1>,
             onClick:addToCalendar 
@@ -691,14 +691,12 @@ export default props => {
         {
             type:'button',
             label:'Clear',
-            style:styles.button,
             tooltip:<h1 className='title is-5 has-text-white'>Clear the form</h1>,
             onClick:handleReset
         },    
         {
             type:'button',
             label:'Cancel',
-            style:styles.button,
             tooltip:<h1 className='title is-5 has-text-white'>Cancel the operation and return back to the calendar</h1>,
             onClick:handleCancel
         },    

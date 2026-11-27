@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-export function CroppedImage({ src, alt, cropPercent = 25, width = '50%', className = '' }) {
+export function CroppedImage({ src, alt, cropPercent = 25, width = '100%', className = '' }) {
   const [aspectRatio, setAspectRatio] = useState(null);
 
   const handleImageLoad = (e) => {

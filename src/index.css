@@ -5,6 +5,7 @@ body {
   margin: 0;
   padding: 0;
   color:#ffffa7;
+  background-color:#1c1926;
 }
 
 button {
@@ -16,9 +17,9 @@ button {
 }
 
 .button {
-  color:#232323;
-  border-color:#232323;
-  background-color:#ffffa7;
+  color:#ffffa7;
+  color:#ffffa7;
+  background-color:#1c1926;
   border-width:2px;
   border-radius:8px;
 }

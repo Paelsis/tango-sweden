@@ -6,41 +6,46 @@ import { useSharedState } from '../store';
 import Button from '@mui/material/Button';
 import {serverFetchData} from '../services/serverFetch'
 
+const DEFAULT_COLOR ='#ffffa7';
+
 const styles = {
   container:{
     display:'flex',
     alignItems:'center',
     flexDirection:'column',
     justifyContent:'center',
-    color:'green',
+    color:DEFAULT_COLOR,
     fontSize:24,
     fontWeight:200,
-    height:'50vh'
+    height:'100vh',
+    minWidth:'100%',
+    width:'100vw',
+    background: 'radial-gradient(circle at top center, #1c1926 0%, var(--bg-primary) 70%)'
   },
-  button: color=>({
-    color,
-    border:'2px solid ' + color,
+  button: {
+    color:DEFAULT_COLOR,
+    border:'2px solid ' + DEFAULT_COLOR,
     fontWeight:900,
     padding:5
-  }),
-  buttonSmall: color=>({
-    color,
-    border:'1px solid ' + color,
+  },
+  buttonSmall: {
+    color:DEFAULT_COLOR,
+    border:'1px solid ' + DEFAULT_COLOR,
     padding:1
-  }),
-  input: color=>({
-    color,
-    borderColor:color,
+  },
+  input: {
+    color:DEFAULT_COLOR,
+    borderColor:DEFAULT_COLOR,
     backgroundColor:'transparent',
     fontSize:24,
     fontWeight:200,
     outline: 0,
     border:'none',
-    borderBottom: '2px solid ' + color,
+    borderBottom: '2px solid ' + DEFAULT_COLOR,
     '&:hover':{
       backgroundColor:'red'
     }
-  }),
+  },
   reset:{
     fontSize:10, 
   },
@@ -48,7 +53,7 @@ const styles = {
 
 const FirebaseSignin = () => {
   const navigate = useNavigate()
-  const [buttonColor, setButtonColor] = useState('green')
+  const [buttonColor, setButtonColor] = useState(DEFAULT_COLOR)
   const [credentials, setCredentials] = useState(undefined)
   const [uid, setUid] = useState()
   const [sharedState, setSharedState] = useSharedState()
@@ -100,9 +105,9 @@ const FirebaseSignin = () => {
 
 
   const handleChange = e =>setCredentials({...credentials, [e.target.name]:e.target.value})
-  const inputStyle = styles.input(buttonColor)
-  const buttonStyle = styles.button(buttonColor)
-  const buttonStyleSmall = styles.buttonSmall(buttonColor)
+  const inputStyle = styles.input
+  const buttonStyle = styles.button
+  const buttonStyleSmall = styles.buttonSmall
   return(
     uid===undefined?
       <>
@@ -112,11 +117,11 @@ const FirebaseSignin = () => {
                 <label>
                 Signin with email and password<p/>
                 </label>
-                <input style={inputStyle} name='email' type='email' placeholder='Email' onChange={handleChange} />
+                <input style={styles.input} name='email' type='email' placeholder='Email' onChange={handleChange} />
                 <p/>
-                <input style={inputStyle} name='password' type='password' placeholder='Password' onChange={handleChange} />
+                <input style={styles.input} name='password' type='password' placeholder='Password' onChange={handleChange} />
                 <p/>
-                <Button variant="outlined"  type="submit" style={buttonStyle}>
+                <Button variant="outlined"  type="submit" style={styles.button}>
                   Signin     
                 </Button>    
                 <p/>      
@@ -132,13 +137,13 @@ const FirebaseSignin = () => {
                 <p/>      
                 <p/>      
                 <div style={{fontSize:14}}>Click on this button to reset your password&nbsp;&nbsp; 
-                  <Button variant='outlined' style={buttonStyleSmall} size='small' onClick={handleResetPassword}>
+                  <Button variant='outlined' style={styles.buttonSmall} size='small' onClick={handleResetPassword}>
                     Reset Password
                   </Button>
                 </div>
             </form>
-          </div>
-        </>
+        </div>
+      </>
     :
         <div style={styles.container}>
           <h4>You are signed in</h4>

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import Image from '../images/tangosweden.jpg';
+import Image from '../images/tangosweden.png';
 import { serverFetchData } from '../services/serverFetch';
 import { CroppedImage } from '../components/CroppedImage';
 import './Home.css';
@@ -60,13 +60,13 @@ const Home = () => {
                 {/* Hero-sektion med logotyp/bild */}
                 <header className="tango-hero">
                     <div 
-                        className="tango-image-wrapper" 
-                        onClick={() => handleClickRegion('skåne')}
-                        role="button"
+                        className="tango-image-wrapper soft-border" 
+                        // onClick={() => handleClickRegion('skåne')}
+                        // role="button"
                         tabIndex={0}
                         title="Gå till Skånes kalender"
                     >
-                        <CroppedImage src={Image} alt="Tango Sweden" className="tango-hero-img" />
+                        <CroppedImage src={Image} className=""  />
                     </div>
                     <h1 className="tango-title">Tango Sweden</h1>
                     <p className="tango-subtitle">Hitta milongas, praktikor och tangoevenemang i Norden</p>
@@ -102,7 +102,8 @@ const Home = () => {
                                     const displayName =
                                         city.toLowerCase() === 'göteborgs_tangokalender'
                                             ? 'Göteborgs tangokalender'
-                                            : city;
+                                            : city.charAt(0).toUpperCase() + city.slice(1).toLowerCase();
+
 
                                     return (
                                         <button
